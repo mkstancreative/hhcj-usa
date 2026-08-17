@@ -34,6 +34,7 @@ import { Route as ApostolatesPastoralMinistryRouteImport } from './routes/aposto
 import { Route as ApostolatesMissionaryApostolateRouteImport } from './routes/apostolates.missionary-apostolate'
 import { Route as ApostolatesMedicalRouteImport } from './routes/apostolates.medical'
 import { Route as ApostolatesEducationRouteImport } from './routes/apostolates.education'
+import { Route as ApostolatesDevelopmentRouteImport } from './routes/apostolates.development'
 import { Route as AboutSpiritRouteImport } from './routes/about.spirit'
 import { Route as AboutMissionRouteImport } from './routes/about.mission'
 import { Route as AboutLeadershipRouteImport } from './routes/about.leadership'
@@ -169,6 +170,11 @@ const ApostolatesEducationRoute = ApostolatesEducationRouteImport.update({
   path: '/apostolates/education',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApostolatesDevelopmentRoute = ApostolatesDevelopmentRouteImport.update({
+  id: '/apostolates/development',
+  path: '/apostolates/development',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutSpiritRoute = AboutSpiritRouteImport.update({
   id: '/about/spirit',
   path: '/about/spirit',
@@ -223,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/about/leadership': typeof AboutLeadershipRoute
   '/about/mission': typeof AboutMissionRoute
   '/about/spirit': typeof AboutSpiritRoute
+  '/apostolates/development': typeof ApostolatesDevelopmentRoute
   '/apostolates/education': typeof ApostolatesEducationRoute
   '/apostolates/medical': typeof ApostolatesMedicalRoute
   '/apostolates/missionary-apostolate': typeof ApostolatesMissionaryApostolateRoute
@@ -256,6 +263,7 @@ export interface FileRoutesByTo {
   '/about/leadership': typeof AboutLeadershipRoute
   '/about/mission': typeof AboutMissionRoute
   '/about/spirit': typeof AboutSpiritRoute
+  '/apostolates/development': typeof ApostolatesDevelopmentRoute
   '/apostolates/education': typeof ApostolatesEducationRoute
   '/apostolates/medical': typeof ApostolatesMedicalRoute
   '/apostolates/missionary-apostolate': typeof ApostolatesMissionaryApostolateRoute
@@ -290,6 +298,7 @@ export interface FileRoutesById {
   '/about/leadership': typeof AboutLeadershipRoute
   '/about/mission': typeof AboutMissionRoute
   '/about/spirit': typeof AboutSpiritRoute
+  '/apostolates/development': typeof ApostolatesDevelopmentRoute
   '/apostolates/education': typeof ApostolatesEducationRoute
   '/apostolates/medical': typeof ApostolatesMedicalRoute
   '/apostolates/missionary-apostolate': typeof ApostolatesMissionaryApostolateRoute
@@ -325,6 +334,7 @@ export interface FileRouteTypes {
     | '/about/leadership'
     | '/about/mission'
     | '/about/spirit'
+    | '/apostolates/development'
     | '/apostolates/education'
     | '/apostolates/medical'
     | '/apostolates/missionary-apostolate'
@@ -358,6 +368,7 @@ export interface FileRouteTypes {
     | '/about/leadership'
     | '/about/mission'
     | '/about/spirit'
+    | '/apostolates/development'
     | '/apostolates/education'
     | '/apostolates/medical'
     | '/apostolates/missionary-apostolate'
@@ -391,6 +402,7 @@ export interface FileRouteTypes {
     | '/about/leadership'
     | '/about/mission'
     | '/about/spirit'
+    | '/apostolates/development'
     | '/apostolates/education'
     | '/apostolates/medical'
     | '/apostolates/missionary-apostolate'
@@ -425,6 +437,7 @@ export interface RootRouteChildren {
   AboutLeadershipRoute: typeof AboutLeadershipRoute
   AboutMissionRoute: typeof AboutMissionRoute
   AboutSpiritRoute: typeof AboutSpiritRoute
+  ApostolatesDevelopmentRoute: typeof ApostolatesDevelopmentRoute
   ApostolatesEducationRoute: typeof ApostolatesEducationRoute
   ApostolatesMedicalRoute: typeof ApostolatesMedicalRoute
   ApostolatesMissionaryApostolateRoute: typeof ApostolatesMissionaryApostolateRoute
@@ -613,6 +626,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApostolatesEducationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/apostolates/development': {
+      id: '/apostolates/development'
+      path: '/apostolates/development'
+      fullPath: '/apostolates/development'
+      preLoaderRoute: typeof ApostolatesDevelopmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about/spirit': {
       id: '/about/spirit'
       path: '/about/spirit'
@@ -681,6 +701,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutLeadershipRoute: AboutLeadershipRoute,
   AboutMissionRoute: AboutMissionRoute,
   AboutSpiritRoute: AboutSpiritRoute,
+  ApostolatesDevelopmentRoute: ApostolatesDevelopmentRoute,
   ApostolatesEducationRoute: ApostolatesEducationRoute,
   ApostolatesMedicalRoute: ApostolatesMedicalRoute,
   ApostolatesMissionaryApostolateRoute: ApostolatesMissionaryApostolateRoute,
